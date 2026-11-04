@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CR CA — Canu Touch Lyon | 03 novembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;--surface:#181c27;--surface2:#1e2335;--border:#2a2f45;
+  --accent:#4f8ef7;--green:#22c55e;--orange:#f59e0b;--red:#ef4444;
+  --blue:#3b82f6;--text:#e8eaf0;--muted:#8b92a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(15,17,23,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;transition:.2s;white-space:nowrap}
+nav a:hover{color:var(--text);background:var(--surface2)}
+nav .nav-title{color:var(--accent);font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-right:8px}
+/* HEADER */
+header{padding:40px 20px 28px;max-width:860px;margin:0 auto}
+.club-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.25);border-radius:30px;padding:5px 14px;margin-bottom:16px}
+.club-badge span{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.5px;text-transform:uppercase}
+h1{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.meta-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.meta-item svg{width:14px;height:14px;opacity:.7}
+.present-list{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.present-badge{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;color:var(--green)}
+.absent-badge{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;color:var(--red)}
+/* SECTIONS */
+main{max-width:860px;margin:0 auto;padding:0 20px 60px}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.section-header{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;user-select:none;transition:.15s}
+.section-header:hover{background:var(--surface2)}
+.section-icon{font-size:20px;flex-shrink:0}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;flex:1}
+.section-num{font-size:11px;font-weight:600;color:var(--muted);background:var(--surface2);border-radius:12px;padding:2px 8px}
+.chevron{color:var(--muted);transition:transform .2s;font-size:12px}
+.section.collapsed .chevron{transform:rotate(-90deg)}
+.section-body{padding:16px 20px 20px}
+.section.collapsed .section-body{display:none}
+/* NOTES */
+.notes{margin-bottom:16px}
+.note-item{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.note-item:last-child{border-bottom:none}
+.note-bullet{color:var(--accent);flex-shrink:0;margin-top:3px}
+.note-text{color:var(--text);line-height:1.5}
+.highlight{color:var(--orange);font-weight:600}
+.highlight-green{color:var(--green);font-weight:600}
+.highlight-red{color:var(--red);font-weight:600}
+/* ACTIONS */
+.actions-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:10px;margin-top:16px}
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);margin-bottom:7px;background:var(--surface2);cursor:pointer;transition:.15s}
+.task-item:hover{border-color:rgba(79,142,247,.4)}
+.task-item.done{opacity:.45}
+.task-item.done .task-text{text-decoration:line-through;color:var(--muted)}
+.task-cb{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;margin-top:2px;cursor:pointer}
+.task-content{flex:1;min-width:0}
+.task-text{font-size:14px;line-height:1.45}
+.task-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.task-who-badge{display:inline-flex;align-items:center;background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.3);border-radius:20px;padding:2px 9px;font-size:11px;font-weight:600;color:var(--accent);white-space:nowrap;flex-shrink:0}
+/* TASK GROUPS */
+.task-group{margin-bottom:20px}
+.task-group-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tg-dot.red{background:var(--red)}
+.tg-dot.orange{background:var(--orange)}
+.tg-dot.blue{background:var(--blue)}
+.tg-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.tg-label.red{color:var(--red)}
+.tg-label.orange{color:var(--orange)}
+.tg-label.blue{color:var(--blue)}
+/* RESULT BOX */
+.result-box{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.2);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:14px;color:var(--green)}
+.result-box.orange{background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2);color:var(--orange)}
+.result-box.red{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.2);color:var(--red)}
+/* VOTE BOX */
+.vote-box{background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.25);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:14px}
+.vote-box strong{color:var(--accent)}
+/* FOOTER */
+footer{text-align:center;padding:30px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);max-width:860px;margin:0 auto}
+footer strong{color:var(--text)}
+@media(max-width:600px){h1{font-size:22px}nav{gap:4px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-title">🏉 Canu Touch Lyon</span>
+  <a href="#s1">GTT</a>
+  <a href="#s2">OSL</a>
+  <a href="#s3">Terrain</a>
+  <a href="#s4">Finances</a>
+  <a href="#s5">Chasubles</a>
+  <a href="#s6">Trêve</a>
+  <a href="#s7">Horaires</a>
+  <a href="#s8">Week-end Inté</a>
+</nav>
+
+<header>
+  <div class="club-badge"><span>🔵 Compte Rendu CA</span></div>
+  <h1>CA — Canu Touch Lyon<br>03 novembre 2026</h1>
+  <div class="meta">
+    <span class="meta-item">📅 Lundi 3 novembre 2026</span>
+    <span class="meta-item">🕗 19h15</span>
+  </div>
+  <div class="present-list">
+    <span class="present-badge">Pierre-Henri</span>
+    <span class="present-badge">Seb</span>
+    <span class="present-badge">Chloé</span>
+    <span class="present-badge">Roro</span>
+    <span class="present-badge">Elodie</span>
+    <span class="present-badge">Maeva</span>
+    <span class="present-badge">Nico</span>
+    <span class="present-badge">Richard</span>
+    <span class="present-badge">Valentine</span>
+    <span class="present-badge">Max</span>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. GTT -->
+<div class="section" id="s1">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">🏆</span>
+    <span class="section-title">1. Retour GTT 2026</span>
+    <span class="section-num">Bilan</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="result-box">🎉 <strong>5 500 € de bénéfices</strong> — Très beau résultat pour l'édition 2026 !</div>
+    <div class="notes">
+      <div class="note-item"><span class="note-bullet">✅</span><span class="note-text"><span class="highlight-green">Nourriture : top !</span> — Très bien géré côté restauration</span></div>
+      <div class="note-item"><span class="note-bullet">✅</span><span class="note-text"><span class="highlight-green">Bénévoles : OK à 7 ou 8 — MERCI +++</span></span></div>
+      <div class="note-item"><span class="note-bullet">⚠️</span><span class="note-text"><span class="highlight red">Bémol arbitres</span> — Point à améliorer pour la prochaine édition</span></div>
+      <div class="note-item"><span class="note-bullet">📸</span><span class="note-text">Photos à récupérer auprès des participants</span></div>
+      <div class="note-item"><span class="note-bullet">⏱️</span><span class="note-text">Intermatches : 10 min — Essayer de passer à 2×15 min l'après-midi pour la prochaine édition</span></div>
+      <div class="note-item"><span class="note-bullet">📍</span><span class="note-text">Vérifier le marquage au terrain au plus tôt → retour à faire à la mairie de Saint-Priest</span></div>
+      <div class="note-item"><span class="note-bullet">💶</span><span class="note-text">Max doit amener 150 € en cash demain soir</span></div>
+    </div>
+    <div class="actions-title">Actions</div>
+    <div class="task-item" id="t1" onclick="toggleDone('t1')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Amener 150 € en cash (mardi soir)</div>
+        <div class="task-badges"><span class="task-who-badge">Max</span></div>
+      </div>
+    </div>
+    <div class="task-item" id="t2" onclick="toggleDone('t2')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Récupérer le reste des photos du GTT</div>
+        <div class="task-badges"><span class="task-who-badge">PH</span></div>
+      </div>
+    </div>
+    <div class="task-item" id="t3" onclick="toggleDone('t3')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Faire le retour à la mairie de Saint-Priest (marquage terrain)</div>
+        <div class="task-badges"><span class="task-who-badge">PH</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. OSL -->
+<div class="section" id="s2">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">🤝</span>
+    <span class="section-title">2. OSL — Partenariat</span>
+    <span class="section-num">Communication</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="notes">
+      <div class="note-item"><span class="note-bullet">📋</span><span class="note-text">Remettre à jour notre fiche club auprès de l'OSL</span></div>
+      <div class="note-item"><span class="note-bullet">📣</span><span class="note-text">Préparer une communication événement en lien avec l'OSL</span></div>
+    </div>
+    <div class="actions-title">Actions</div>
+    <div class="task-item" id="t4" onclick="toggleDone('t4')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Mettre à jour la fiche club OSL + préparer communication événement</div>
+        <div class="task-badges"><span class="task-who-badge">PH</span><span class="task-who-badge">Val</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. TERRAIN -->
+<div class="section" id="s3">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">🏟️</span>
+    <span class="section-title">3. Terrain Lyon 8</span>
+    <span class="section-num">Nouveau créneau</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="vote-box">🗳️ <strong>VOTE CA : 8 POUR</strong> — Créneau Lyon 8 validé à l'unanimité</div>
+    <div class="notes">
+      <div class="note-item"><span class="note-bullet">✅</span><span class="note-text">Convention signée — Créneau validé : <span class="highlight-green">20h-22h</span></span></div>
+      <div class="note-item"><span class="note-bullet">📡</span><span class="note-text">Communication compliquée — En attente du retour de Mehdi Larbi (Nicolas en contact le 04/11)</span></div>
+      <div class="note-item"><span class="note-bullet">🗝️</span><span class="note-text">Investir les lieux dès que possible à réception des clés</span></div>
+      <div class="note-item"><span class="note-bullet">🎉</span><span class="note-text">Organiser une inauguration avec le maire du 8e arrondissement — maintenir les bonnes relations créées via le Forum des Assos de Lyon 8</span></div>
+      <div class="note-item"><span class="note-bullet">📅</span><span class="note-text">Pendant les vacances scolaires : réservation via le site internet</span></div>
+      <div class="note-item"><span class="note-bullet">💰</span><span class="note-text">Contribution SPR maintenue au même tarif — Créneau SPR maintenu le mercredi la saison prochaine</span></div>
+    </div>
+    <div class="actions-title">Actions</div>
+    <div class="task-item" id="t5" onclick="toggleDone('t5')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Obtenir le retour de Mehdi Larbi + préparer l'inauguration</div>
+        <div class="task-badges"><span class="task-who-badge">Nico</span><span class="task-who-badge">PH</span></div>
+      </div>
+    </div>
+    <div class="task-item" id="t6" onclick="toggleDone('t6')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Organiser l'inauguration avec le maire du 8e dès réception des clés</div>
+        <div class="task-badges"><span class="task-who-badge">PH</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. FINANCES -->
+<div class="section" id="s4">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">💶</span>
+    <span class="section-title">4. Finances & Remboursements</span>
+    <span class="section-num">Suivi</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="notes">
+      <div class="note-item"><span class="note-bullet">👕</span><span class="note-text"><span class="highlight-green">Maillots :</span> Dernier check à faire par Max — état d'avancement ++</span></div>
+      <div class="note-item"><span class="note-bullet">📋</span><span class="note-text"><span class="highlight-green">Licences :</span> Virement fait — Max fait le lien avec SPR (via feuille de suivi Google Sheets)</span></div>
+      <div class="note-item"><span class="note-bullet">✅</span><span class="note-text"><span class="highlight-green">Week-end de désinté :</span> OK — Remboursements réglés</span></div>
+      <div class="note-item"><span class="note-bullet">📌</span><span class="note-text"><span class="highlight">Week-end d'inté :</span> En attente de suivi par Richard</span></div>
+      <div class="note-item"><span class="note-bullet">🌋</span><span class="note-text"><span class="highlight">Déplacement Volca :</span> Les personnes ayant avancé des frais envoient un mail sur la boite du club — message à passer sur le groupe WhatsApp</span></div>
+    </div>
+    <div class="actions-title">Actions</div>
+    <div class="task-item" id="t7" onclick="toggleDone('t7')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Dernier check maillots + faire le lien licences avec SPR</div>
+        <div class="task-badges"><span class="task-who-badge">Max</span></div>
+      </div>
+    </div>
+    <div class="task-item" id="t8" onclick="toggleDone('t8')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Suivi remboursements week-end d'inté</div>
+        <div class="task-badges"><span class="task-who-badge">Richard</span></div>
+      </div>
+    </div>
+    <div class="task-item" id="t9" onclick="toggleDone('t9')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Passer le message sur WhatsApp : frais Volca → mail sur boite club</div>
+        <div class="task-badges"><span class="task-who-badge">Roro</span></div>
+      </div>
+    </div>
+    <div class="task-item" id="t10" onclick="toggleDone('t10')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Refaire un statut global paiements & remboursements (maillots, licences, désinté, inté, Volca)</div>
+        <div class="task-badges"><span class="task-who-badge">Max</span><span class="task-who-badge">PH</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. CHASUBLES -->
+<div class="section" id="s5">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">🦺</span>
+    <span class="section-title">5. Chasubles</span>
+    <span class="section-num">Stocks & Distribution</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="notes">
+      <div class="note-item"><span class="note-bullet">💡</span><span class="note-text">Le chasuble est payé via la licence — aucun coût supplémentaire</span></div>
+      <div class="note-item"><span class="note-bullet">📋</span><span class="note-text">Roro dispose de la liste des personnes ayant reçu un chasuble</span></div>
+      <div class="note-item"><span class="note-bullet">📦</span><span class="note-text"><span class="highlight">Stock actuel :</span> Seulement des petits chasubles — Trouver un autre fournisseur proposant un produit similaire</span></div>
+      <div class="note-item"><span class="note-bullet">🔢</span><span class="note-text">Idée : pack numéroté de 1 à 15 ? À étudier</span></div>
+    </div>
+    <div class="actions-title">Actions</div>
+    <div class="task-item" id="t11" onclick="toggleDone('t11')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Gérer la distribution des chasubles + trouver un nouveau fournisseur (tailles variées)</div>
+        <div class="task-badges"><span class="task-who-badge">Roro</span></div>
+      </div>
+    </div>
+    <div class="task-item" id="t12" onclick="toggleDone('t12')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Étudier l'option pack chasubles numérotés 1-15</div>
+        <div class="task-badges"><span class="task-who-badge">Roro</span><span class="task-who-badge">PH</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. TRÊVE -->
+<div class="section" id="s6">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">❄️</span>
+    <span class="section-title">6. Trêve Hivernale</span>
+    <span class="section-num">Décembre → Janvier</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="notes">
+      <div class="note-item"><span class="note-bullet">🛑</span><span class="note-text"><span class="highlight">Arrêt Touch :</span> Dernier entraînement le <strong>09/12</strong> (ou 14/12 en touch ou handball)</span></div>
+      <div class="note-item"><span class="note-bullet">▶️</span><span class="note-text"><span class="highlight-green">Reprise :</span> <strong>11/01/2027</strong></span></div>
+      <div class="note-item"><span class="note-bullet">🏐</span><span class="note-text">Idée : organiser des entraînements alternatifs pendant la trêve — handball, badminton, basket ?</span></div>
+      <div class="note-item"><span class="note-bullet">🎄</span><span class="note-text">Soirée de Noël envisagée le <strong>10/12</strong> (selon retour Roro → Richard)</span></div>
+    </div>
+    <div class="actions-title">Actions</div>
+    <div class="task-item" id="t13" onclick="toggleDone('t13')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Contacter le club de handball pour entraînement pendant la trêve</div>
+        <div class="task-badges"><span class="task-who-badge">Nico</span></div>
+      </div>
+    </div>
+    <div class="task-item" id="t14" onclick="toggleDone('t14')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Organiser la soirée de Noël (10/12) selon retour Roro</div>
+        <div class="task-badges"><span class="task-who-badge">Richard</span><span class="task-who-badge">Roro</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. HORAIRES -->
+<div class="section" id="s7">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">🕐</span>
+    <span class="section-title">7. Horaires des Entraînements</span>
+    <span class="section-num">Vote à lancer</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="notes">
+      <div class="note-item"><span class="note-bullet">🗳️</span><span class="note-text">Vote à lancer auprès des 44 licenciés : <span class="highlight">19h30-21h30</span> ou <span class="highlight">19h30-21h</span> le lundi</span></div>
+      <div class="note-item"><span class="note-bullet">📊</span><span class="note-text">Seuil de validité : 23 votants minimum (50% + 1)</span></div>
+    </div>
+    <div class="actions-title">Actions</div>
+    <div class="task-item" id="t15" onclick="toggleDone('t15')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Lancer le vote horaires auprès des 44 licenciés (objectif 23 votants)</div>
+        <div class="task-badges"><span class="task-who-badge">PH</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. WEEK-END INTÉGRATION -->
+<div class="section" id="s8">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">🏕️</span>
+    <span class="section-title">8. Week-end d'Intégration Janvier</span>
+    <span class="section-num">Nouveaux</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="notes">
+      <div class="note-item"><span class="note-bullet">🔄</span><span class="note-text">Revoir le format du week-end d'intégration pour les nouveaux</span></div>
+      <div class="note-item"><span class="note-bullet">📅</span><span class="note-text">Option : s'appuyer sur le tournoi de <span class="highlight">Voglans le 13/02</span></span></div>
+    </div>
+    <div class="actions-title">Actions</div>
+    <div class="task-item" id="t16" onclick="toggleDone('t16')">
+      <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+      <div class="task-content">
+        <div class="task-text">Revoir le format du week-end d'intégration (option Voglans 13/02)</div>
+        <div class="task-badges"><span class="task-who-badge">Elodie</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABLEAU DES TÂCHES -->
+<div class="section" style="margin-top:24px">
+  <div class="section-header" onclick="toggle(this)">
+    <span class="section-icon">✅</span>
+    <span class="section-title">Tableau de Suivi des Tâches</span>
+    <span class="section-num">Récap</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+
+    <div class="task-group">
+      <div class="task-group-header">
+        <div class="tg-dot red"></div>
+        <span class="tg-label red">🔴 Urgent — Avant fin novembre</span>
+      </div>
+      <div class="task-item" id="u1" onclick="toggleDone('u1')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Amener 150 € en cash (mardi 04/11)</div>
+          <div class="task-badges"><span class="task-who-badge">Max</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="u2" onclick="toggleDone('u2')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Passer le message WhatsApp : frais Volca → mail club</div>
+          <div class="task-badges"><span class="task-who-badge">Roro</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="u3" onclick="toggleDone('u3')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Lancer le vote horaires (44 licenciés — 23 requis)</div>
+          <div class="task-badges"><span class="task-who-badge">PH</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="u4" onclick="toggleDone('u4')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Statut global remboursements (maillots, licences, désinté, inté, Volca)</div>
+          <div class="task-badges"><span class="task-who-badge">Max</span><span class="task-who-badge">PH</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-group">
+      <div class="task-group-header">
+        <div class="tg-dot orange"></div>
+        <span class="tg-label orange">🟡 À Faire — Novembre / Décembre</span>
+      </div>
+      <div class="task-item" id="m1" onclick="toggleDone('m1')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Récupérer le reste des photos GTT</div>
+          <div class="task-badges"><span class="task-who-badge">PH</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="m2" onclick="toggleDone('m2')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Retour à la mairie de St-Priest (marquage terrain GTT)</div>
+          <div class="task-badges"><span class="task-who-badge">PH</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="m3" onclick="toggleDone('m3')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Mettre à jour fiche OSL + communication événement</div>
+          <div class="task-badges"><span class="task-who-badge">PH</span><span class="task-who-badge">Val</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="m4" onclick="toggleDone('m4')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Retour Mehdi Larbi (04/11) → préparer inauguration terrain Lyon 8</div>
+          <div class="task-badges"><span class="task-who-badge">Nico</span><span class="task-who-badge">PH</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="m5" onclick="toggleDone('m5')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Distribution chasubles + recherche nouveau fournisseur (tailles)</div>
+          <div class="task-badges"><span class="task-who-badge">Roro</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="m6" onclick="toggleDone('m6')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Contacter le club de handball pour trêve hivernale</div>
+          <div class="task-badges"><span class="task-who-badge">Nico</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="m7" onclick="toggleDone('m7')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Organiser soirée de Noël (10/12)</div>
+          <div class="task-badges"><span class="task-who-badge">Richard</span><span class="task-who-badge">Roro</span></div>
+        </div>
+      </div>
+      <div class="task-item" id="m8" onclick="toggleDone('m8')">
+        <input class="task-cb" type="checkbox" onclick="event.stopPropagation()">
+        <div class="task-content">
+          <div class="task-text">Revoir format week-end intégration (option Voglans 13/02)</div>
+          <div class="task-badges"><span class="task-who-badge">Elodie</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p>📅 <strong>Prochain CA : mardi 01 décembre 2026 à 19h15</strong></p>
+  <p style="margin-top:8px">Canu Touch Lyon — CR généré automatiquement</p>
+</footer>
+
+<script>
+function toggle(h){h.parentElement.classList.toggle('collapsed');}
+function toggleDone(id){
+  const item=document.getElementById(id);
+  const cb=item.querySelector('.task-cb');
+  cb.checked=!cb.checked;
+  item.classList.toggle('done',cb.checked);
+  save();
+}
+function save(){
+  const s={};
+  document.querySelectorAll('.task-item[id]').forEach(i=>{
+    s[i.id]=i.querySelector('.task-cb').checked;
+  });
+  try{localStorage.setItem('canut_cr_2026_11',JSON.stringify(s));}catch(e){}
+}
+function load(){
+  let s;
+  try{s=JSON.parse(localStorage.getItem('canut_cr_2026_11')||'{}');}catch(e){return;}
+  Object.entries(s).forEach(([id,done])=>{
+    const item=document.getElementById(id);
+    if(!item||!done)return;
+    item.querySelector('.task-cb').checked=true;
+    item.classList.add('done');
+  });
+}
+load();
+</script>
+</body>
+</html>
